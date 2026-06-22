@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>60天健身系统</title>
+<style>
+body{font-family:Arial;background:#0f0f0f;color:white;padding:20px}
+.card{background:#1e1e1e;padding:15px;border-radius:10px;max-width:800px;margin:auto}
+button{padding:10px;border:none;border-radius:8px;cursor:pointer;margin-top:10px}
+.done{background:#4caf50}
+.reset{background:#ff5252}
+h1{color:#4dd0e1}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>💪 60天健身计划</h1>
+
+<h2 id="todayTitle"></h2>
+
+<ul id="workout"></ul>
+
+<button class="done" onclick="done()">✔ 完成今日训练</button>
+<button class="reset" onclick="reset()">重置</button>
+
+<p id="status"></p>
+
+<hr>
+
+<h3>📊 进度</h3>
+<p id="progress"></p>
+
+</div>
+
+<script>
+
+const plans = [
+["胸+三头+腹","卧推","飞鸟","俯卧撑","卷腹"],
+["背+二头","划船","弯举"],
+["腿+核心","深蹲","硬拉","平板支撑"],
+["燃脂","跳绳","波比跳"],
+["胸+背","卧推+划船"],
+["全身","循环训练"],
+["休息","拉伸"]
+];
+
+function getDay(){
+return new Date().getDay();
+}
+
+function load(){
+let d = getDay();
+let plan = plans[d];
+
+document.getElementById("todayTitle").innerText = "今日：" + plan[0];
+
+document.getElementById("workout").innerHTML =
+plan.slice(1).map(i => "<li>"+i+"</li>").join("");
+
+let todayKey = "day_" + new Date().toDateString();
+let done = localStorage.getItem(todayKey);
+
+document.getElementById("status").innerText =
+done ? "✅ 今日已完成" : "❌ 今日未完成";
+
+let count = parseInt(localStorage.getItem("count") || 0);
+document.getElementById("progress").innerText =
+"已完成次数：" + count + " / 60";
+}
+
+function done(){
+let todayKey = "day_" + new Date().toDateString();
+
+if(!localStorage.getItem(todayKey)){
+localStorage.setItem(todayKey,"1");
+
+let count = parseInt(localStorage.getItem("count") || 0);
+localStorage.setItem("count", count + 1);
+}
+
+load();
+}
+
+function reset(){
+localStorage.clear();
+load();
+}
+
+load();
+
+</script>
+
+</body>
+</html>
